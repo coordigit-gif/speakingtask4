@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TOEFL iBT Speaking - Question 4 Practice</title>
+  <style>
+    /* ... (CSS sin cambios) ... */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f4f6f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    header {
+      background: #003087;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      background: #eee;
+      padding: 15px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .exercise-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .exercise-list button {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #003087;
+      background: white;
+      color: #003087;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .exercise-list button.active {
+      background: #003087;
+      color: white;
+    }
+
+    .exercise {
+      display: none;
+      padding: 30px;
+    }
+
+    .exercise.active {
+      display: block;
+    }
+
+    .instructions, .lecture, .question, .prep, .record {
+      margin-bottom: 25px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+
+    .instructions h2, .lecture h2, .question h2, .prep h2, .record h2 {
+      color: #003087;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+
+    .audio-player {
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .audio-player audio {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .btn {
+      background: #003087;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 15px;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #005eb8;
+    }
+
+    .timer {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #d32f2f;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .mic-status {
+      text-align: center;
+      font-size: 1.2rem;
+      margin: 15px 0;
+    }
+
+    .recording {
+      color: #d32f2f;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    .controls {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #eee;
+      font-size: 0.9rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>TOEFL iBT Speaking - Question 4</h1>
+    <p>Interactive Practice - 10 Exercises</p>
+  </header>
+
+  <div class="nav">
+    <div class="exercise-list" id="exerciseList"></div>
+  </div>
+
+  <div class="exercise" id="ex1">
+    <div class="instructions">
+      <h2>Directions</h2>
+      <p>You will hear a short lecture. Then, you will be asked a question about it. You will have <strong>20 seconds</strong> to prepare and <strong>60 seconds</strong> to speak.</p>
+      <button class="btn" onclick="startLecture(1)">Start Exercise 1</button>
+    </div>
+
+    <div class="lecture" style="display:none;">
+      <h2>Listen to the Lecture</h2>
+      <div class="audio-player">
+        <audio controls id="audio1">
+          <source src="audio/lecture1.mp3" type="audio/mpeg">
+          Your browser does not support audio.
+        </audio>
+      </div>
+      <button class="btn" onclick="showQuestion(1)">I finished listening</button>
+    </div>
+
+    <div class="question" style="display:none;">
+      <h2>Question</h2>
+      <p><strong>Using points and examples from the lecture, explain how the professor illustrates the concept of mutualistic symbiosis.</strong></p>
+      <button class="btn" onclick="startPrep(1)">Got it → Start preparation (20s)</button>
+    </div>
+
+    <div class="prep" style="display:none;">
+      <h2>Preparation Time</h2>
+      <p>You have <span class="timer" id="prepTimer1">20</span> seconds to prepare your response.</p>
+    </div>
+
+    <div class="record" style="display:none;">
+      <h2>Record Your Response!</h2>
+      <p>You have <span class="timer" id="recordTimer1">60</span> seconds.</p>
+      <div class="mic-status" id="micStatus1">Click to start recording</div>
+      <div class="controls">
+        <button class="btn" id="startBtn1" onclick="startRecording(1)">Start Recording</button>
+        <button class="btn" style="display:none;" id="stopBtn1" onclick="stopRecording(1)">Stop</button>
+      </div>
+      <audio id="playback1" controls style="display:none; margin-top:15px; width:100%; max-width:500px;"></audio>
+      <button class="btn" style="margin-top:15px;" onclick="nextExercise(1)">Next Exercise</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>TOEFL iBT Speaking Question 4 | 10 Practice Exercises</p>
+  </footer>
+</div>
+
+<script>
+  // 10 Exercises Data
+  const exercises = [
+    { id: 1, lecture: "lecture1.mp3", question: "How does the professor explain the response from the public?" },
+    { id: 2, lecture: "lecture2.mp3", question: "How does the professor describe multiple personalities disorder?" },
+    { id: 3, lecture: "lecture3.mp3", question: "Use information from the lecture to explain why birds migrate." },
+    { id: 4, lecture: "lecture4.mp3", question: "Use information from the lecture to explain two ways that the saguaro cactus has adapted to desert conditions." },
+    { id: 5, lecture: "lecture5.mp3", question: "Use information from the lecture to explain how the automobile has changed the American landscape." },
+    { id: 6, lecture: "lecture6.mp3", question: "Use information from the lecture to describe the history of the potato in Europe." },
+    { id: 7, lecture: "lecture7.mp3", question: "Use information from the lecture to describe how Impressionist artists painted differently from artists before them." },
+    { id: 8, lecture: "lecture8.mp3", question: "Use information from the lecture to describe how Impressionist artists painted differently from artists before them." },
+    { id: 9, lecture: "lecture9.mp3", question: "Use information from the lecture to describe the two types of diets and how they help people with their overall health." },
+    { id: 10, lecture: "lecture10.mp3", question: "Use information from the lecture to describe the benefits of working out for both young and old people." }
+  ];
+
+  // Recorder and chunks per exercise
+  const recorders = {};
+  const chunks = {};
+
+  // DOM Elements
+  const container = document.querySelector('.container');
+  const firstExercise = document.getElementById('ex1');
+  const exList = document.getElementById('exerciseList');
+  const footer = document.querySelector('footer');
+
+  // Generate exercises
+  exercises.forEach((ex, index) => {
+    // Navigation button
+    const btn = document.createElement('button');
+    btn.textContent = ex.id;
+    btn.onclick = () => showExercise(ex.id);
+    exList.appendChild(btn);
+
+    if (index === 0) return;
+
+    // Clone exercise
+    const clone = firstExercise.cloneNode(true);
+    clone.id = `ex${ex.id}`;
+
+    // **CORRECCIÓN CLAVE:** Asegurar que el ejercicio clonado no tenga la clase 'active'
+    clone.classList.remove('active'); 
+
+    // Fix button text and onclick
+    const startBtn = clone.querySelector('.instructions button');
+    startBtn.textContent = `Start Exercise ${ex.id}`;
+    startBtn.onclick = () => startLecture(ex.id);
+
+    // Update IDs
+    clone.querySelector('#audio1').id = `audio${ex.id}`;
+    // Clonar un elemento audio y luego modificar el source es más seguro que usar querySelector con #audio1
+    const audioSource = clone.querySelector(`#audio${ex.id} source`);
+    if (audioSource) {
+      audioSource.src = `audio/${ex.lecture}`;
+    }
+
+    // Actualización de texto de pregunta (el selector original estaba bien)
+    const questionTextElement = clone.querySelector('.question p strong');
+    if (questionTextElement) {
+      questionTextElement.textContent = ex.question;
+    }
+
+    // Actualización de IDs del temporizador y micro
+    clone.querySelector('[id^="prepTimer"]').id = `prepTimer${ex.id}`;
+    clone.querySelector('[id^="recordTimer"]').id = `recordTimer${ex.id}`;
+    clone.querySelector('[id^="micStatus"]').id = `micStatus${ex.id}`;
+    clone.querySelector('[id^="startBtn"]').id = `startBtn${ex.id}`;
+    clone.querySelector('[id^="stopBtn"]').id = `stopBtn${ex.id}`;
+    clone.querySelector('[id^="playback"]').id = `playback${ex.id}`;
+
+    // Fix onclicks (se mejoran los selectores)
+    clone.querySelector('.lecture button').onclick = () => showQuestion(ex.id);
+    clone.querySelector('.question button').onclick = () => startPrep(ex.id);
+    clone.querySelector(`#startBtn${ex.id}`).onclick = () => startRecording(ex.id);
+    clone.querySelector(`#stopBtn${ex.id}`).onclick = () => stopRecording(ex.id);
+    clone.querySelector('.record button:last-child').onclick = () => nextExercise(ex.id);
+
+
+    // Insert before footer
+    container.insertBefore(clone, footer);
+  });
+
+  // Show exercise
+  function showExercise(id) {
+    document.querySelectorAll('.exercise').forEach(ex => ex.classList.remove('active'));
+    const exercise = document.getElementById(`ex${id}`);
+    if (exercise) exercise.classList.add('active');
+    document.querySelectorAll('.exercise-list button').forEach(btn => {
+      btn.classList.toggle('active', btn.textContent == id);
+    });
+  }
+
+  // Start lecture
+  function startLecture(id) {
+    hideAll(id);
+    document.querySelector(`#ex${id} .lecture`).style.display = 'block';
+  }
+
+  // Show question
+  function showQuestion(id) {
+    hideAll(id);
+    document.querySelector(`#ex${id} .question`).style.display = 'block';
+  }
+
+  // Start preparation
+  function startPrep(id) {
+    hideAll(id);
+    document.querySelector(`#ex${id} .prep`).style.display = 'block';
+    let time = 20;
+    const timer = document.getElementById(`prepTimer${id}`);
+    const interval = setInterval(() => {
+      time--;
+      timer.textContent = time;
+      if (time <= 0) {
+        clearInterval(interval);
+        startRecordingAuto(id);
+      }
+    }, 1000);
+  }
+
+  // Auto-start recording
+  function startRecordingAuto(id) {
+    hideAll(id);
+    document.querySelector(`#ex${id} .record`).style.display = 'block';
+    startRecording(id);
+  }
+
+  // Start recording
+  async function startRecording(id) {
+    // Clean previous
+    if (recorders[id]) {
+      recorders[id].stop();
+      recorders[id] = null;
+    }
+    chunks[id] = [];
+
+    // Reset playback
+    const playback = document.getElementById(`playback${id}`);
+    if (playback) {
+      playback.src = '';
+      playback.style.display = 'none';
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      recorders[id] = new MediaRecorder(stream);
+
+      recorders[id].ondataavailable = e => chunks[id].push(e.data);
+      recorders[id].onstop = () => {
+        const blob = new Blob(chunks[id], { type: 'audio/webm' });
+        const url = URL.createObjectURL(blob);
+        playback.src = url;
+        playback.style.display = 'block';
+        stream.getTracks().forEach(t => t.stop());
+      };
+
+      recorders[id].start();
+
+      // UI
+      document.getElementById(`startBtn${id}`).style.display = 'none';
+      document.getElementById(`stopBtn${id}`).style.display = 'inline-block';
+      const status = document.getElementById(`micStatus${id}`);
+      status.textContent = 'Recording...';
+      status.classList.add('recording');
+
+      // Timer
+      let time = 60;
+      const timer = document.getElementById(`recordTimer${id}`);
+      const interval = setInterval(() => {
+        time--;
+        timer.textContent = time;
+        if (time <= 0) {
+          clearInterval(interval);
+          stopRecording(id);
+        }
+      }, 1000);
+
+    } catch (err) {
+      console.error("Mic error:", err);
+      alert("Microphone access denied. Please allow microphone and reload.");
+      document.getElementById(`startBtn${id}`).style.display = 'inline-block';
+      document.getElementById(`stopBtn${id}`).style.display = 'none';
+      document.getElementById(`micStatus${id}`).textContent = 'Click to start recording';
+    }
+  }
+
+  // Stop recording
+  function stopRecording(id) {
+    if (recorders[id] && recorders[id].state === 'recording') {
+      recorders[id].stop(); 
+    }
+    document.getElementById(`stopBtn${id}`).style.display = 'none';
+    const status = document.getElementById(`micStatus${id}`);
+    status.textContent = 'Recording finished. Play below.';
+    status.classList.remove('recording');
+  }
+
+  // Next exercise
+  function nextExercise(currentId) {
+    const nextId = currentId + 1;
+    if (nextId > 10) {
+      alert("Congratulations! You've completed all 10 exercises.");
+      // Reinicia al ejercicio 1
+      showExercise(1);
+      // Asegura que se muestren las instrucciones del ejercicio 1
+      hideAll(1);
+      document.querySelector('#ex1 .instructions').style.display = 'block';
+      return;
+    }
+
+    // Muestra el siguiente ejercicio
+    showExercise(nextId);
+    // Asegura que solo se vean las instrucciones al cambiar de ejercicio
+    hideAll(nextId);
+    document.querySelector(`#ex${nextId} .instructions`).style.display = 'block';
+  }
+
+  // Hide all sections
+  function hideAll(id) {
+    // Es mejor seleccionar por el ID del ejercicio primero
+    const exerciseElement = document.getElementById(`ex${id}`);
+    if (!exerciseElement) return; // Asegura que el elemento exista
+
+    ['.instructions', '.lecture', '.question', '.prep', '.record'].forEach(sel => {
+      const el = exerciseElement.querySelector(sel);
+      if (el) el.style.display = 'none';
+    });
+  }
+
+  // === INICIALIZACIÓN CORRECTA ===
+  // 1. Mostrar el ejercicio 1 y las secciones de instrucciones
+  showExercise(1);
+  hideAll(1);
+  document.querySelector('#ex1 .instructions').style.display = 'block';
+
+</script>
+
+</body>
+</html>
